@@ -211,18 +211,24 @@ int main()
 		PredictedOutput2.push_back(PredVal); // add the values into a respective vector.
 	}
 
-	for (int i = 0; i < PredictedOutput2.size(); i++)
+	for (int i = 0; i < PredictedOutput2.size(); i++) // compare the predicted output from the hypothesis function to actual output
 	{
 
 		if (PredictedOutput2[i] == ExpectedOutput2[i])
 		{
 			correct += 1;
-			cout << PredictedOutput2[i] << " | " << ExpectedOutput2[i] << "     " << " CORRECT " << endl;
+			if (i > 1069)
+			{
+				cout << PredictedOutput2[i] << " | " << ExpectedOutput2[i] << "     " << " CORRECT " << endl;
+			}
 		}
 		else
 		{
 			incorrect += 1;
-			cout << PredictedOutput2[i] << " | " << ExpectedOutput2[i] << "     " << " INCORRECT " << endl;
+			if (i > 1069)
+			{
+				cout << PredictedOutput2[i] << " | " << ExpectedOutput2[i] << "     " << " INCORRECT " << endl;
+			}
 		}
 	}
 
@@ -260,7 +266,4 @@ int main()
 
 	double recall = truePositives / (truePositives + falseNegatives); // Recall indicates out of all actually positive values, how many are predicted positive.
 	cout << "Recall: " << recall * 100 << "%" << endl;
-
-	cout << InputMatrix.size() << endl;
-	cout << InputMatrix2.size() << endl;
 }
