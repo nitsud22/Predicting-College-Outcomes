@@ -14,6 +14,11 @@ double e = 2.71828;
 double exponent;
 double correct;
 int incorrect;
+double accuracy;
+double truePositives;  // if the algorithm predicts a student to graduate and they graduate
+double falsePositives; // if the algorithm predicts a student to graduate but instead they dropout
+double falseNegatives; // if the algorithm predicts a student to dropbut instead they graduate
+double trueNegatives;  // if the algorithm predicts a student to dropout and they dropout
 
 vector<vector<double>> InputMatrix;
 vector<vector<double>> InputMatrix2;
@@ -236,30 +241,27 @@ int main()
 
 	cout << "NUMBER INCORRECT: " << incorrect << endl;
 
-	double accuracy;
-	accuracy = (correct / PredictedOutput2.size()) * 100;
-
-	cout << "Accuracy is: " << accuracy << "%" << endl;
-	// this data set would be most useful to predict if a student will dropout, so drop out will be the positives
-	double truePositives = 0;  // if the algorithm predicts a studnet to drop out and they do dropout
-	double falsePositives = 0; // if the algorithm predicts a student to drop but instead they graduate
-	double falseNegatives = 0; // if the algorithm predicts a student to graduate but instead they dropout
-
 	for (int i = 0; i < ExpectedOutput2.size(); i++)
 	{
-		if (PredictedOutput2[i] == 0 && ExpectedOutput2[i] == 0)
+		if (PredictedOutput2[i] == 1 && ExpectedOutput2[i] == 1)
 		{
 			truePositives++;
 		}
-		if (PredictedOutput2[i] == 0 && ExpectedOutput2[i] == 1)
+		else if (PredictedOutput2[i] == 1 && ExpectedOutput2[i] == 0)
 		{
 			falsePositives++;
 		}
-		if (PredictedOutput2[i] == 1 && ExpectedOutput2[i] == 0)
+		else if (PredictedOutput2[i] == 0 && ExpectedOutput2[i] == 1)
 		{
 			falseNegatives++;
 		}
+		else
+		{
+			trueNegatives++;
+		}
 	}
+	double accuracy = (truePositives + trueNegatives) / (truePositives + falsePositives + falseNegatives + trueNegatives);
+	cout << "Accuracy " << accuracy * 100 << "%" << endl;
 
 	double precision = truePositives / (truePositives + falsePositives); // Precision indicates out of all positive predictions, how many are actually positive.
 	cout << "Precision: " << precision * 100 << "%" << endl;
